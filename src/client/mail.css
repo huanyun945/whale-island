@@ -1,0 +1,380 @@
+dialog.island-mail {
+  width: 730px;
+  height: 570px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0 0 5px;
+  overflow: hidden;
+  font-size: 14px;
+  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.island-mail[open] {
+  display: grid;
+}
+.island-mail::backdrop {
+  background: #243f43a1;
+}
+.island-mail :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid #2a7769;
+  outline-offset: 1px;
+}
+.island-mail :is(.mb-top, .mb-bar, .mb-meta, .mb-actions) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.island-mail .mb-top {
+  grid-column: 1 / -1;
+  padding: 14px 15px 15px 20px;
+  background: repeating-linear-gradient(
+      120deg,
+      #bf6249 0 14px,
+      #fff6db 14px 24px,
+      #59867a 24px 38px,
+      #fff6db 38px 48px
+    )
+    bottom / 100% 5px no-repeat;
+}
+.island-mail .mb-title {
+  margin-right: auto;
+}
+.island-mail small {
+  display: block;
+  font-size: 13px;
+  color: #765c45;
+}
+.island-mail .mb-close {
+  font-size: 22px;
+  line-height: 1;
+}
+.island-mail .mb-envelope {
+  display: block;
+  position: relative;
+  width: 38px;
+  height: 28px;
+  flex: none;
+  background: #f8d797;
+  border: 3px solid #69482f;
+  box-shadow: 0 3px #ba875d;
+}
+.island-mail .mb-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff9e4;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 14%,
+    88% 14%,
+    88% 28%,
+    76% 28%,
+    76% 42%,
+    64% 42%,
+    64% 56%,
+    36% 56%,
+    36% 42%,
+    24% 42%,
+    24% 28%,
+    12% 28%,
+    12% 14%,
+    0 14%
+  );
+}
+.island-mail .mb-envelope::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: #c45b42;
+  box-shadow: 0 2px #8b4636;
+}
+.island-mail .mb-side {
+  padding: 16px 10px;
+  border-right: 1px dashed #c69768;
+  background: #f7e6bd;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.island-mail .mb-side button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+}
+.island-mail .mb-side [aria-current],
+.island-mail .mb-primary {
+  color: #fff9df;
+  background: #416d61;
+  border: 1px solid #385248;
+  box-shadow: inset 0 -3px #31564e;
+}
+.island-mail .mb-primary:hover {
+  background: #335b51;
+}
+.island-mail .mb-count {
+  background: #fff3ca;
+  color: #954629;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.island-mail .mb-secondary {
+  border: 1px solid #be8e55;
+  background: #f7deaa;
+  box-shadow: inset 0 -3px #eac285;
+}
+.island-mail .mb-secondary:hover {
+  background: #f9cc7c;
+}
+.island-mail .mb-danger {
+  color: #a13d2d;
+  margin-right: auto;
+}
+.island-mail .mb-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+.island-mail .mb-message:not(:empty) {
+  padding: 6px 18px;
+  color: #30594f;
+  background: #e7edce;
+  max-height: 20dvh;
+  overflow: auto;
+}
+.island-mail .mb-message.mb-error {
+  color: #923f2e;
+  background: #ffe4c5;
+}
+.island-mail .mb-page {
+  grid-row: 2;
+  padding: 10px 20px 20px;
+  overflow: auto;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: #cca978 transparent;
+  overscroll-behavior: contain;
+}
+.island-mail .mb-bar {
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.island-mail :is(h2, h3, p) {
+  margin: 0;
+}
+.island-mail :is(h2, h3) {
+  font-size: 16px;
+}
+.island-mail .mb-tip {
+  color: #775236;
+  font-size: 13px;
+  padding: 7px 10px;
+  background: #f7e6bd;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.island-mail .mb-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: min(10dvh, 76px) 0 10px;
+}
+.island-mail .mb-empty .mb-envelope {
+  transform: rotate(-6deg) scale(1.35);
+  margin-bottom: 15px;
+}
+.island-mail .mb-letter {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  width: 100%;
+  text-align: left;
+  background: #fffbed;
+  border: 1px solid #dfc59a;
+  box-shadow: 0 2px #e7cf9d;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+.island-mail .mb-letter:hover {
+  background: #ffedbe;
+  border-color: #c89b5e;
+}
+.island-mail .mb-letter :is(b, small) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.island-mail .mb-tag {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #715737;
+  background: #f4e4bd;
+}
+.island-mail :is(.mb-unread, .mb-sent) {
+  color: #245948;
+  background: #d9ecd3;
+}
+.island-mail :is(.mb-held, .mb-pending) {
+  color: #894711;
+  background: #ffdc93;
+}
+.island-mail :is(.mb-failed, .mb-uncertain, .mb-rejected) {
+  color: #903f2f;
+  background: #ffdbbd;
+}
+.island-mail .mb-meta {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.island-mail article {
+  padding: 15px;
+  background: #fffcf0;
+  border: 1px solid #ddc39b;
+  border-radius: 9px;
+  user-select: text;
+}
+.island-mail h3 {
+  margin-bottom: 10px;
+}
+.island-mail .mb-address {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0;
+}
+.island-mail .mb-address span {
+  flex: 0 0 3em;
+  color: #82603f;
+}
+.island-mail .mb-address bdi {
+  min-width: 0;
+}
+.island-mail .mb-text {
+  margin-top: 14px;
+  white-space: pre-wrap;
+  line-height: 28px;
+  background: repeating-linear-gradient(transparent 0 27px, #efe4cc 27px 28px);
+}
+.island-mail .mb-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.island-mail label {
+  display: block;
+  margin-bottom: 10px;
+}
+.island-mail label > span {
+  font-weight: 600;
+  font-size: 13px;
+}
+.island-mail :is(input, textarea, select) {
+  display: block;
+  margin-top: 4px;
+  color: inherit;
+  font: inherit;
+  background: #fffcf2;
+  border: 1px solid #c49368;
+  border-radius: 8px;
+  padding: 7px 9px;
+  width: 100%;
+  user-select: text;
+}
+.island-mail .mb-list-help,
+.island-mail .mb-list-error {
+  display: block;
+  margin: 4px 0 0;
+  line-height: 1.45;
+  font-size: 12px;
+  color: #795a3a;
+  overflow-wrap: anywhere;
+}
+.island-mail .mb-list-error:empty {
+  display: none;
+}
+.island-mail .mb-list-error {
+  color: #a5342b;
+  font-weight: 600;
+}
+.island-mail textarea[aria-invalid="true"] {
+  outline: 2px solid #ba5347;
+}
+.island-mail textarea {
+  resize: vertical;
+}
+.island-mail .mb-body {
+  min-height: 140px;
+  line-height: 1.75;
+}
+.island-mail form button {
+  margin: 12px 0 0 auto;
+}
+.island-mail .mb-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 610px) {
+  dialog.island-mail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    height: 730px;
+    max-width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+  .island-mail .mb-top {
+    padding: 10px 8px 13px 12px;
+    gap: 5px;
+  }
+  .island-mail .mb-top .mb-envelope {
+    display: none;
+  }
+  .island-mail .mb-title strong {
+    font-size: 16px;
+  }
+  .island-mail small {
+    font-size: 12px;
+  }
+  .island-mail button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .island-mail .mb-page {
+    padding: 8px 12px 14px;
+  }
+  .island-mail .mb-side {
+    flex-direction: row;
+    border: none;
+    padding: 5px;
+    gap: 2px;
+    scrollbar-width: thin;
+  }
+  .island-mail .mb-side button {
+    flex: 1;
+    justify-content: center;
+    gap: 3px;
+    min-height: 35px;
+    padding: 4px;
+  }
+  .island-mail .mb-count {
+    padding: 0 4px;
+  }
+  .island-mail .mb-actions {
+    gap: 5px;
+  }
+  .island-mail article {
+    padding: 10px;
+  }
+}

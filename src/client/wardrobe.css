@@ -1,0 +1,714 @@
+dialog.island-wardrobe {
+  --ink: #604533;
+  --muted: #795940;
+  --leaf: #39695e;
+  --cream: #fffae9;
+  --thread: #d7b27e;
+  width: 824px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0 0 5px;
+  overflow: hidden;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.island-wardrobe[open] {
+  display: flex;
+  flex-direction: column;
+}
+.island-wardrobe::backdrop {
+  background: #223c41a6;
+}
+.island-wardrobe [hidden] {
+  display: none !important;
+}
+.island-wardrobe :is(button, input):focus-visible {
+  outline: 2px solid #297c71;
+  outline-offset: 1px;
+}
+.island-wardrobe small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.island-wardrobe button {
+  padding: 7px 11px;
+  font-size: 14px;
+}
+.island-wardrobe button:disabled {
+  transform: none;
+  opacity: 0.58;
+}
+.island-wardrobe :is(.wd-top, .wd-line, .wd-tools, .wd-feedback, .wd-naming) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.island-wardrobe .wd-top {
+  flex: none;
+  gap: 15px;
+  padding: 14px 16px 18px 22px;
+  background:
+    linear-gradient(90deg, #be714222 50%, transparent 50%) bottom / 16px 8px
+      repeat-x,
+    linear-gradient(#cb874626 50%, transparent 50%) bottom / 100% 8px no-repeat;
+}
+.island-wardrobe .wd-heading {
+  margin-right: auto;
+  min-width: 0;
+}
+.island-wardrobe .wd-heading small {
+  display: block;
+  font-size: 13px;
+}
+.island-wardrobe .wd-close {
+  font-size: 23px;
+  line-height: 1;
+}
+/* 方格刺绣的小衣架 */
+.island-wardrobe .wd-hanger {
+  position: relative;
+  flex: 0 0 42px;
+  height: 42px;
+  background: #f4d08a;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 -3px #d9a261,
+    inset 0 2px #ffebb8;
+}
+.island-wardrobe .wd-hanger::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 15px;
+  width: 3px;
+  height: 3px;
+  color: var(--ink);
+  background: currentColor;
+  box-shadow:
+    3px 0,
+    6px 0,
+    9px 0,
+    9px 3px,
+    9px 6px,
+    6px 6px,
+    6px 9px,
+    3px 9px,
+    0 12px,
+    -3px 12px,
+    -6px 15px,
+    -9px 18px,
+    9px 12px,
+    12px 12px,
+    15px 15px,
+    18px 18px;
+}
+.island-wardrobe .wd-hanger::after {
+  content: "";
+  position: absolute;
+  inset: 28px 6px auto;
+  height: 3px;
+  background: var(--ink);
+}
+.island-wardrobe .wd-warning:empty,
+.island-wardrobe .wd-note:empty {
+  display: none;
+}
+.island-wardrobe :is(.wd-warning, .wd-feedback) {
+  flex: none;
+  padding: 7px 18px;
+  font-size: 13px;
+  color: #305e52;
+  background: #e0ecd3;
+}
+.island-wardrobe :is(.wd-warning, .wd-feedback.wd-danger) {
+  color: #853f2c;
+  background: #ffdfbf;
+}
+.island-wardrobe .wd-feedback button {
+  margin-left: auto;
+}
+.island-wardrobe .wd-body {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 22px;
+  min-height: 0;
+  padding: 16px 20px 17px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #be9564 transparent;
+}
+.island-wardrobe .wd-fitting {
+  align-self: start;
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  justify-items: center;
+  text-align: center;
+}
+.island-wardrobe .wd-mirror {
+  position: relative;
+  width: 100%;
+  height: 277px;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+      #f5e5c8 25%,
+      var(--cream) 0 50%,
+      #f5e5c8 0 75%,
+      var(--cream) 0
+    )
+    50% 50% / 24px 24px;
+  border: 2px solid #885d3f;
+  border-radius: 13px;
+  box-shadow:
+    inset 0 0 0 4px #e5bd7e,
+    inset 0 0 0 6px #c6965e,
+    0 3px #dfbb81;
+}
+.island-wardrobe .wd-mirror canvas {
+  margin-top: 15px;
+  width: 130px;
+  height: auto;
+}
+.island-wardrobe .wd-large canvas {
+  width: 156px;
+}
+.island-wardrobe .wd-chip {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #814422;
+  background: #f8d899;
+  font-weight: 600;
+}
+.island-wardrobe .wd-worn {
+  background: #d3e5c6;
+  color: #325c48;
+}
+.island-wardrobe :is(.wd-caption, .wd-card bdi) {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.island-wardrobe .wd-caption {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.island-wardrobe .wd-tools {
+  padding: 3px;
+  border-radius: 9px;
+  background: #f2dcb0;
+  gap: 2px;
+}
+.island-wardrobe .wd-tools button {
+  padding: 5px 8px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.island-wardrobe .wd-tools button[aria-pressed="true"] {
+  color: var(--leaf);
+  background: var(--cream);
+  box-shadow: 0 2px #cbab75;
+}
+.island-wardrobe :is(.wd-primary, .wd-secondary) {
+  padding: 7px 13px 9px;
+  border: 1px solid #b58552;
+  background: #ffe6ac;
+  box-shadow:
+    inset 0 -3px #e7bc75,
+    inset 0 1px #fff6d2;
+}
+.island-wardrobe .wd-secondary:enabled:hover {
+  background: #f8d18c;
+}
+.island-wardrobe .wd-primary {
+  color: var(--cream);
+  background: var(--leaf);
+  border-color: #345649;
+  box-shadow:
+    inset 0 -3px #294f46,
+    inset 0 1px #699786;
+}
+.island-wardrobe .wd-primary:enabled:hover {
+  background: #4b8072;
+}
+.island-wardrobe .wd-fitting .wd-primary {
+  width: 100%;
+  margin-top: 4px;
+  font-size: 15px;
+}
+.island-wardrobe .wd-link {
+  padding: 4px 6px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--muted);
+}
+.island-wardrobe .wd-danger {
+  color: #a14734;
+}
+.island-wardrobe .wd-bench {
+  min-width: 0;
+}
+.island-wardrobe .wd-line {
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+.island-wardrobe .wd-line b,
+.island-wardrobe .wd-bench > b {
+  font-size: 15px;
+}
+.island-wardrobe .wd-line button:last-child {
+  margin-left: auto;
+}
+.island-wardrobe .wd-rack {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  gap: 7px;
+  margin: 3px -3px 7px;
+  padding: 4px 3px 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.island-wardrobe .wd-card {
+  position: relative;
+  flex: 0 0 max(76px, calc((100% - 28px) / 5));
+  min-width: 0;
+  padding: 6px 4px 5px;
+  border: 1px solid var(--thread);
+  background: var(--cream);
+  border-radius: 9px;
+  box-shadow: 0 2px #e2be85;
+  scroll-snap-align: start;
+  font-size: 12px;
+  color: var(--ink);
+}
+.island-wardrobe .wd-card canvas {
+  width: 52px;
+  height: 72px;
+  margin: 0 auto 4px;
+}
+.island-wardrobe .wd-card:hover {
+  background: #ffedbf;
+}
+.island-wardrobe .wd-card[aria-pressed="true"] {
+  border-color: var(--leaf);
+  background: #e4eed5;
+  color: #284f46;
+  box-shadow:
+    inset 0 0 0 1px var(--leaf),
+    0 2px #87a37b;
+}
+.island-wardrobe .wd-tick {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  background: var(--leaf);
+  color: var(--cream);
+  width: 19px;
+  line-height: 19px;
+  border-radius: 5px;
+}
+.island-wardrobe .wd-empty {
+  width: 100%;
+  padding: 13px 8px;
+  text-align: center;
+  border: 1px dashed var(--thread);
+  border-radius: 8px;
+  background: #f8e9c9;
+}
+.island-wardrobe .wd-imports {
+  margin-bottom: 12px;
+}
+.island-wardrobe .wd-imports small {
+  margin-left: auto;
+}
+.island-wardrobe .wd-imports .wd-limits {
+  flex-basis: 100%;
+}
+.island-wardrobe .wd-editor {
+  border-top: 2px dashed var(--thread);
+  padding-top: 9px;
+}
+.island-wardrobe .wd-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 5px 0 11px;
+}
+.island-wardrobe .wd-swatches label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px;
+  background: var(--cream);
+  border: 1px solid var(--thread);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.island-wardrobe .wd-swatches label:hover {
+  border-color: var(--ink);
+}
+.island-wardrobe input[type="color"] {
+  flex: none;
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  padding: 2px;
+  border-radius: 6px;
+  border-color: #ad8c6e;
+}
+.island-wardrobe input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.island-wardrobe input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+.island-wardrobe .wd-note {
+  display: block;
+  margin-bottom: 8px;
+}
+.island-wardrobe .wd-naming input {
+  flex: 1;
+  min-width: 0;
+  user-select: text;
+}
+.island-wardrobe .wd-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 20px;
+  border-bottom: 1px solid #d5ac77;
+  background: #f8e6be;
+}
+.island-wardrobe .wd-tabs button {
+  min-width: 82px;
+  padding: 5px 14px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.island-wardrobe .wd-tabs [aria-pressed="true"] {
+  color: var(--cream);
+  background: var(--leaf);
+  box-shadow: inset 0 -2px #294f46;
+}
+.island-wardrobe .wd-state {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--leaf);
+}
+.island-wardrobe .wd-count {
+  border-radius: 6px;
+  background: #f7e4be;
+  padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
+}
+.island-wardrobe .wd-actions {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  justify-items: center;
+}
+.island-wardrobe .wd-actions .wd-secondary {
+  width: 100%;
+  white-space: normal;
+}
+.island-wardrobe .wd-actions small {
+  text-wrap: pretty;
+  max-width: 100%;
+}
+.island-wardrobe .wd-paper {
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid var(--thread);
+  background: var(--cream);
+  outline: 1px dashed var(--thread);
+  outline-offset: -6px;
+  margin-bottom: 8px;
+}
+.island-wardrobe .wd-paper p {
+  margin: 8px 0 16px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.island-wardrobe .wd-guide {
+  display: block;
+  margin: 6px 0 10px;
+  color: #674c39;
+}
+.island-wardrobe .wd-choices {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.island-wardrobe .wd-choices b {
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.island-wardrobe :is(.wd-choices, .wd-brushes) button:not(.wd-link) {
+  flex: 1;
+  padding: 5px 6px;
+  font-size: 13px;
+  background: var(--cream);
+  border: 1px solid var(--thread);
+  color: var(--ink);
+}
+.island-wardrobe :is(.wd-choices, .wd-brushes) button:hover:not(.wd-link) {
+  border-color: var(--leaf);
+}
+.island-wardrobe :is(.wd-choices, .wd-brushes) button[aria-pressed="true"] {
+  background: #deecd3;
+  border-color: var(--leaf);
+  box-shadow: inset 0 0 0 1px var(--leaf);
+  color: #294f46;
+}
+.island-wardrobe .wd-fabric {
+  grid-template-columns: 1fr 1fr;
+  margin: 7px 0;
+}
+.island-wardrobe .wd-fabric input {
+  width: 46px;
+}
+.island-wardrobe .wd-stitch {
+  border-radius: 9px;
+  background: #f7e4be;
+  margin-bottom: 10px;
+}
+.island-wardrobe .wd-stitch summary {
+  padding: 8px 11px;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.island-wardrobe .wd-stitch summary small {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.island-wardrobe .wd-work {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(145px, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 12px;
+}
+.island-wardrobe .wd-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  touch-action: none;
+  background: conic-gradient(
+      #f7e8c9 25%,
+      #fff8e4 0 50%,
+      #f7e8c9 0 75%,
+      #fff8e4 0
+    )
+    top left / 25% 25%;
+  border: 2px solid #956749;
+  border-radius: 5px;
+}
+.island-wardrobe .wd-grid button {
+  padding: 0;
+  border-radius: 0;
+  border: 0.5px solid #79594038;
+  cursor: crosshair;
+  transform: none;
+  background: transparent;
+}
+.island-wardrobe .wd-grid button:is(:hover, :focus-visible) {
+  outline: 2px solid var(--leaf);
+  outline-offset: -2px;
+}
+.island-wardrobe .wd-brushes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.island-wardrobe .wd-brushes :is(button:first-child, small, .wd-link) {
+  grid-column: 1 / -1;
+}
+.island-wardrobe .wd-brushes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.island-wardrobe .wd-brushes i {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #61413562;
+  background: conic-gradient(
+      #f5e5c8 25%,
+      var(--cream) 0 50%,
+      #f5e5c8 0 75%,
+      var(--cream) 0
+    )
+    center / 10px 10px;
+}
+@media (min-width: 591px) and (min-height: 600px) {
+  .island-wardrobe .wd-fitting {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (max-width: 720px) {
+  .island-wardrobe .wd-body {
+    grid-template-columns: 188px minmax(0, 1fr);
+    gap: 14px;
+    padding: 13px;
+  }
+  .island-wardrobe .wd-naming {
+    flex-wrap: wrap;
+  }
+  .island-wardrobe .wd-naming input {
+    flex-basis: 100%;
+  }
+  .island-wardrobe .wd-naming button {
+    flex: 1;
+  }
+  .island-wardrobe .wd-imports {
+    gap: 4px;
+  }
+  .island-wardrobe .wd-swatches label {
+    gap: 4px;
+    padding: 4px 2px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 590px) {
+  dialog.island-wardrobe {
+    max-width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+  .island-wardrobe .wd-top {
+    gap: 9px;
+    padding: 9px 8px 14px 13px;
+  }
+  .island-wardrobe .wd-heading small {
+    font-size: 12px;
+  }
+  .island-wardrobe .wd-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 12px 12px;
+    gap: 6px;
+  }
+  .island-wardrobe .wd-tabs {
+    padding: 6px 12px;
+  }
+  .island-wardrobe .wd-tabs button {
+    min-width: 70px;
+    padding: 5px 10px;
+  }
+  .island-wardrobe .wd-fitting {
+    grid-template-columns: min(38%, 150px) minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+    align-items: center;
+    gap: 4px 8px;
+    background: #fff4d7;
+    padding: 8px 0;
+    border-bottom: 2px dashed var(--thread);
+  }
+  .island-wardrobe .wd-mirror {
+    grid-row: 1 / 4;
+    height: 176px;
+    background-size: 16px 16px;
+  }
+  .island-wardrobe .wd-actions {
+    gap: 3px;
+  }
+  .island-wardrobe .wd-actions :is(.wd-primary, .wd-secondary, .wd-link) {
+    margin-top: 0;
+    padding: 4px 5px 6px;
+    font-size: 12px;
+  }
+  .island-wardrobe .wd-actions .wd-link {
+    padding: 2px 4px;
+  }
+  .island-wardrobe .wd-actions small {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .island-wardrobe .wd-chip {
+    font-size: 11px;
+    padding: 1px 6px;
+    top: 7px;
+    left: 7px;
+  }
+  .island-wardrobe .wd-mirror canvas {
+    width: 78px;
+    margin-top: 12px;
+  }
+  .island-wardrobe .wd-large canvas {
+    width: min(104px, calc(100% - 10px));
+  }
+  .island-wardrobe .wd-tools button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .island-wardrobe .wd-caption {
+    font-size: 14px;
+  }
+  .island-wardrobe .wd-rack {
+    gap: 6px;
+  }
+  .island-wardrobe .wd-card {
+    flex-basis: 78px;
+  }
+  .island-wardrobe .wd-imports small {
+    margin-left: 0;
+  }
+}
+@media (max-width: 590px) and (min-height: 600px) {
+  .island-wardrobe .wd-fitting {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+@media (max-width: 410px) {
+  .island-wardrobe .wd-work {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .island-wardrobe .wd-grid {
+    max-width: 224px;
+  }
+  .island-wardrobe .wd-brushes {
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .island-wardrobe .wd-brushes button:not(.wd-link) {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  .island-wardrobe .wd-tools button {
+    padding: 5px 4px;
+  }
+  .island-wardrobe .wd-choices {
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .island-wardrobe .wd-swatches label {
+    flex-direction: column;
+  }
+}

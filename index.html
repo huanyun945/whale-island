@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鲸落岛 · Whale Island</title>
+  </head>
+  <body>
+    <main id="island" aria-label="鲸落岛游戏地图"></main>
+    <div id="door-name" hidden></div>
+    <header class="paper">
+      <div id="sky"></div>
+      <div>
+        <strong id="where">鲸落岛</strong>
+        <div id="clock">正在登岛…</div>
+        <small id="condition"></small>
+      </div>
+    </header>
+    <aside id="minimap" aria-label="岛屿小地图" hidden></aside>
+    <div id="tools">
+      <button id="mail" title="门口信箱 · 岛主管理">信箱</button>
+      <button id="umbrella" hidden>撑伞</button>
+      <button
+        id="control"
+        aria-controls="panel"
+        aria-expanded="false"
+        title="岛主设置"
+      >
+        <span id="mode-label">旁观</span><span>设置</span>
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M8 1h4l.5 2.5 2 1.2 2.4-.8 2 3.5-1.9 1.7v2l1.9 1.6-2 3.5-2.4-.8-2 1.2L12 19H8l-.5-2.4-2-1.2-2.4.8-2-3.5L3 11V9L1.1 7.4l2-3.5 2.4.8 2-1.2Z"
+          />
+          <circle cx="10" cy="10" r="3" />
+        </svg>
+      </button>
+      <button id="pause" aria-label="暂停世界">Ⅱ</button>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <section id="panel" class="paper" hidden>
+      <div class="heading">
+        <strong id="title"></strong
+        ><button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="body"></div>
+    </section>
+    <footer>
+      <div id="hint">点地面行走 · 点物件互动</div>
+      <nav class="paper" aria-label="岛上生活"></nav>
+    </footer>
+    <dialog id="login" class="paper">
+      <form>
+        <h2>鲸落岛</h2>
+        <p>从 npm start 启动，或输入 data/owner.json 中的 owner 值。</p>
+        <input type="password" placeholder="岛主令牌" required /><button>
+          进入小岛
+        </button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

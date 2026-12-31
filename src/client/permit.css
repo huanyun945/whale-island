@@ -1,0 +1,148 @@
+dialog.island-permit {
+  width: min(520px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(90vh, 760px);
+  padding: 0;
+  border: 1px solid #c8b99c;
+  border-radius: 18px;
+  color: #3c382e;
+  background: #f8f3e8;
+  box-shadow: 0 20px 60px #24271d55;
+}
+dialog.island-permit::backdrop {
+  background: #17221dcc;
+}
+.island-permit [hidden] {
+  display: none !important;
+}
+.island-permit input {
+  user-select: text;
+}
+.permit-card {
+  padding: 22px;
+}
+.permit-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.permit-head h2 {
+  margin: 2px auto 0 0;
+  font:
+    600 23px/1.3 Georgia,
+    serif;
+}
+.permit-kicker {
+  color: #77816a;
+  font-size: 12px;
+}
+.permit-close {
+  padding: 7px 11px;
+}
+.permit-copy,
+.permit-note {
+  line-height: 1.55;
+}
+.permit-note {
+  padding: 12px 14px;
+  margin: 12px 0;
+  border-radius: 12px;
+  background: #ecebdc;
+}
+.permit-note p {
+  margin: 4px 0 0;
+}
+.permit-warning {
+  font-size: 13px;
+}
+.permit-form {
+  display: grid;
+  gap: 12px;
+}
+.permit-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+}
+.permit-toggle input {
+  width: auto;
+}
+.permit-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.permit-field {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.permit-field input,
+.permit-secret input {
+  box-sizing: border-box;
+  width: 100%;
+}
+.permit-field small {
+  color: #777568;
+}
+.permit-status,
+.permit-hint,
+.permit-error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.permit-hint {
+  padding: 10px 12px;
+  border-left: 3px solid #9a8056;
+  background: #f0ebdd;
+}
+.permit-secret {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #b7a77f;
+  border-radius: 12px;
+}
+.permit-secret label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.permit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+.permit-actions button,
+.permit-secret button {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+.permit-primary {
+  color: white;
+  background: #536b50;
+}
+.permit-secondary {
+  color: #45483b;
+  background: #e6e1d2;
+}
+.permit-danger {
+  color: #fff;
+  background: #9a5145;
+}
+.permit-error {
+  color: #a13f35;
+}
+@media (max-width: 420px) {
+  .permit-card {
+    padding: 17px;
+  }
+  .permit-fields {
+    grid-template-columns: 1fr;
+  }
+}

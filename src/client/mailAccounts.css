@@ -1,0 +1,88 @@
+.mb-accounts,
+.mb-accounts .ma-body,
+.mb-accounts form {
+  display: grid;
+  min-width: 0;
+  gap: 9px;
+}
+
+.mb-accounts .ma-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  background: #f7e6bd;
+  border-radius: 9px;
+}
+
+.mb-accounts .ma-options button {
+  flex: 1 1 auto;
+  min-height: 34px;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+.mb-accounts .ma-options [aria-pressed="true"] {
+  color: #395d50;
+  background: #fffbed;
+  box-shadow: 0 1px 3px #86683d44;
+}
+
+.mb-accounts .ma-state,
+.mb-accounts .ma-status:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  padding: 6px 9px;
+  border-inline-start: 3px solid #a68a57;
+  background: #fff9e9;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.mb-accounts .ma-status:empty {
+  display: none;
+}
+
+.mb-accounts form {
+  padding: 10px;
+  border: 1px solid #ddc39b;
+  border-radius: 9px;
+  background: #fffcf0;
+}
+
+.mb-accounts .ma-body :is(.mb-tip, label),
+.mb-accounts form .mb-actions,
+.mb-accounts form .mb-actions button {
+  margin: 0;
+}
+
+.mb-accounts .ma-body label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.mb-accounts .ma-body input[type="checkbox"] {
+  order: -1;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #416d61;
+}
+
+.mb-accounts input:disabled {
+  opacity: 0.68;
+}
+
+.mb-accounts .ma-body .mb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.mb-accounts .ma-body .mb-actions .mb-danger {
+  margin-inline-end: auto;
+}

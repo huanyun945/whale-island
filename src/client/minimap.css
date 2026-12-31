@@ -1,0 +1,144 @@
+#minimap:not([hidden]) {
+  position: fixed;
+  left: 20px;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  padding: 3px 5px 7px;
+  max-height: var(--mm-space);
+  font-size: 13px;
+  line-height: 18px;
+}
+#minimap button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 8px;
+}
+#minimap .mm-toggle {
+  gap: 6px;
+  justify-self: start;
+}
+#minimap .mm-toggle::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 3px;
+  border: solid #996737;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#minimap.mm-open .mm-toggle::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+#minimap .mm-follow {
+  justify-self: end;
+  background: #416d61;
+  color: #fff8df;
+  box-shadow: inset 0 -3px #30544b;
+}
+#minimap .mm-follow:enabled:hover {
+  background: #548471;
+}
+#minimap .mm-follow:disabled {
+  opacity: 1;
+  color: #45674d;
+  background: none;
+  box-shadow: none;
+  font-size: 12px;
+}
+#minimap .mm-follow:disabled::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  background: #619755;
+  border-radius: 50%;
+}
+#minimap button[hidden],
+#minimap:not(.mm-open) :is(canvas, .mm-key) {
+  display: none;
+}
+#minimap.mm-open {
+  padding: 5px 10px 11px;
+  gap: 6px;
+}
+#minimap.mm-open canvas {
+  grid-column: 1 / -1;
+  width: min(240px, 100vw - 44px);
+  height: auto;
+  border-radius: 7px;
+  outline: 2px solid #86603d;
+  touch-action: none;
+  cursor: crosshair;
+}
+#minimap.mm-open canvas:active {
+  cursor: grabbing;
+}
+#minimap.mm-open canvas:focus-visible {
+  outline-color: #295d52;
+  outline-offset: 2px;
+}
+#minimap .mm-key {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+  padding-top: 2px;
+  font-size: 12px;
+  color: #705339;
+}
+#minimap .mm-key span:last-child {
+  margin-left: auto;
+}
+#minimap .mm-fish::before,
+#minimap .mm-view::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 5px 0 2px;
+  border: 1px solid #fff9dc;
+  outline: 1px solid #853737;
+  background: #ed4c43;
+}
+#minimap .mm-view::before {
+  width: 10px;
+  outline-color: #365854;
+  background: #94ba83;
+}
+@media (max-width: 800px), (max-height: 520px) {
+  #minimap:not([hidden]) {
+    left: 8px;
+  }
+}
+/* Short landscape screens: spend width instead of covering the navigation. */
+#minimap.mm-open.mm-side {
+  grid-template-columns: auto 102px;
+  grid-template-rows: auto 1fr auto;
+  padding: 7px 6px 11px 10px;
+  gap: 2px 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#minimap.mm-side canvas {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: min(240px, 100vw - 150px, (var(--mm-space) - 24px) * 1.25);
+}
+#minimap.mm-side.mm-open button {
+  justify-self: stretch;
+  padding-inline: 4px;
+}
+#minimap.mm-side .mm-key {
+  grid-column: 2;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  justify-content: center;
+  padding-top: 0;
+}
+#minimap.mm-side .mm-key span:last-child {
+  margin-left: 0;
+}
